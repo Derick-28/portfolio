@@ -102,6 +102,93 @@
     .media-cta p{margin:0;color:#b4c9d1;font-size:13px;line-height:1.6;max-width:520px}
     @media(max-width:960px){.media-studies{grid-template-columns:repeat(2,minmax(0,1fr))}.media-lead{grid-template-columns:1fr}.media-note{justify-self:start;max-width:none}.media-message strong{font-size:clamp(35px,5vw,47px)}}
     @media(max-width:640px){.media-studies{grid-template-columns:1fr}.media-services{grid-template-columns:1fr}.media-art{min-height:340px;aspect-ratio:4 / 4.1}.media-message strong{font-size:42px}.media-offer,.media-calendar{padding:19px}}
+
+    /* Correção visual v2: textos e elementos dos cards de Social Media */
+    .media-studies{align-items:stretch}
+    .media-study{min-width:0}
+    .media-art{
+      aspect-ratio:auto;
+      height:auto;
+      min-height:480px;
+      padding:26px 24px 23px;
+      display:grid;
+      grid-template-rows:auto minmax(0,1fr) auto;
+      align-items:stretch;
+      gap:21px;
+    }
+    .media-topline{min-width:0;gap:8px;font-size:10px;letter-spacing:1.4px;line-height:1.45}
+    .media-topline span:first-child{min-width:0;overflow-wrap:anywhere}
+    .media-topline span:last-child{flex:0 0 auto}
+    .media-message{
+      min-width:0;
+      width:100%;
+      margin:0;
+      align-self:center;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:13px;
+    }
+    .media-message strong{
+      display:block;
+      max-width:100%;
+      margin:0;
+      font-size:clamp(29px,2.4vw,40px);
+      line-height:1.13;
+      letter-spacing:-1.15px;
+      overflow-wrap:break-word;
+      text-wrap:balance;
+    }
+    .media-message p{
+      max-width:29ch;
+      margin:0;
+      font-size:12px;
+      line-height:1.65;
+      overflow-wrap:break-word;
+    }
+    .media-sticker{
+      align-self:flex-start;
+      max-width:100%;
+      padding:7px 10px;
+      font-size:9px;
+      letter-spacing:.8px;
+      overflow-wrap:anywhere;
+    }
+    .media-signoff{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px 12px;
+      min-width:0;
+      margin:0;
+      padding-top:15px;
+      font-size:10px;
+      line-height:1.5;
+      letter-spacing:0;
+    }
+    .media-signoff span{min-width:0;overflow-wrap:break-word}
+    .media-signoff span:last-child{text-align:right}
+    /* Elementos decorativos eram a causa da sobreposição em telas estreitas. */
+    .media-graphic{display:none}
+    .media-meta h3{line-height:1.25;overflow-wrap:break-word}
+    @media(max-width:1120px){
+      .media-studies{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .media-art{min-height:450px}
+      .media-message strong{font-size:clamp(31px,3.4vw,41px)}
+    }
+    @media(max-width:690px){
+      .media-studies{grid-template-columns:minmax(0,1fr)}
+      .media-art{min-height:440px;padding:23px 22px;gap:18px}
+      .media-message strong{font-size:clamp(29px,8vw,40px)}
+      .media-message p{font-size:12.5px;max-width:31ch}
+      .media-topline{font-size:10px;letter-spacing:1.1px}
+      .media-signoff{font-size:9.5px}
+    }
+    @media(max-width:350px){
+      .media-art{min-height:450px;padding:20px 17px}
+      .media-message strong{font-size:28px;letter-spacing:-.8px}
+    }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.project{transition:none}}
   </style>
 </head>
