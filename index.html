@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#07121e">
   <meta name="description" content="Portfólio de Derick Marcones — desenvolvimento full stack, aplicações web, plataformas de gestão e soluções orientadas a dados.">
   <meta property="og:title" content="Derick Marcones — Desenvolvedor Full Stack">
-  <meta property="og:description" content="Projetos de software aplicados a operações, dados, indústria e gestão.">
+  <meta property="og:description" content="Portfólio de Derick Marcones: desenvolvimento web, sistemas, projetos digitais e estudos criativos de Social Media.">
   <meta property="og:type" content="website">
-  <title>Derick Marcones · Software & Sistemas</title>
+  <title>Derick Marcones · Desenvolvimento Web & Criatividade Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -59,6 +59,49 @@
     .story-card small{color:#796a8b;font-size:10px;letter-spacing:.5px}
     .story-spark{position:absolute;font-size:26px;color:#ffd5e7;text-shadow:0 4px 16px #0005}
     .story-spark.one{top:5px;left:14px}.story-spark.two{bottom:7px;right:17px;color:#afe9ff}
+
+    /* Expansão do portfólio: estudos de criação de conteúdo para redes sociais. */
+    .media-zone{position:relative;overflow:hidden;background:radial-gradient(circle at 95% 2%,#51395a55,transparent 41%),radial-gradient(circle at 0% 100%,#1c5d6555,transparent 41%),#091a28;border-top:1px solid #ffffff17;border-bottom:1px solid #ffffff17}
+    .media-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:24px;align-items:end;margin-bottom:29px}
+    .media-intro{color:#b9c8d3;line-height:1.8;font-size:15px;max-width:540px;margin:0}
+    .media-note{font-size:11px;line-height:1.65;color:#c5ccd5;background:#dfc0780d;border:1px solid #e8c07852;border-radius:10px;padding:14px 17px;max-width:325px;justify-self:end}
+    .media-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .media-study{background:#112538;border:1px solid #ffffff2b;border-radius:15px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+    .media-art{aspect-ratio:4 / 4.25;min-height:260px;padding:24px;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;justify-content:space-between}
+    .media-art::after{content:"";position:absolute;width:245px;height:245px;border:1px solid #ffffff5e;border-radius:50%;right:-130px;top:-110px;pointer-events:none}
+    .media-art--katu{background:linear-gradient(153deg,#5386fd 4%,#6a61dc 53%,#b5b4ff);color:white}
+    .media-art--prosper{background:linear-gradient(150deg,#102b3e,#0a1426 72%);color:#ffe5a3}
+    .media-art--rain{background:linear-gradient(146deg,#123850,#1f6883 69%,#327f90);color:#eefaff}
+    .media-topline{font-size:11px;letter-spacing:2.1px;text-transform:uppercase;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative;z-index:1}
+    .media-topline span:last-child{font-size:16px}
+    .media-message{position:relative;z-index:2;margin:auto 0;display:grid;gap:12px}
+    .media-message strong{font-family:var(--display);font-weight:800;font-size:clamp(32px,3.3vw,51px);line-height:1.08;letter-spacing:-2px;max-width:340px}
+    .media-message p{margin:0;line-height:1.55;font-size:13px;opacity:.9;max-width:250px}
+    .media-signoff{z-index:2;position:relative;border-top:1px solid #ffffff6b;padding-top:13px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:750;letter-spacing:.4px}
+    .media-sticker{align-self:start;padding:7px 11px;border-radius:40px;font-size:10px;font-weight:800;line-height:1.3;letter-spacing:1px;text-transform:uppercase;border:1px solid #ffffff9a;background:#ffffff1c}
+    .media-graphic{position:absolute;z-index:0;pointer-events:none}
+    .media-graphic--book{right:-25px;bottom:60px;font-size:128px;opacity:.19;transform:rotate(-16deg)}
+    .media-graphic--chart{right:14px;bottom:42px;width:125px;height:95px;display:flex;align-items:end;gap:8px;opacity:.4}
+    .media-graphic--chart span{background:linear-gradient(0deg,#dfaa40,#ffeaaa);flex:1;border-radius:5px 5px 0 0}
+    .media-graphic--chart span:nth-child(1){height:33%}.media-graphic--chart span:nth-child(2){height:62%}.media-graphic--chart span:nth-child(3){height:45%}.media-graphic--chart span:nth-child(4){height:78%}.media-graphic--chart span:nth-child(5){height:97%}
+    .media-graphic--cloud{right:-35px;bottom:32px;font-size:162px;opacity:.18}
+    .media-meta{padding:19px 20px 21px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .media-type{font-size:10px;letter-spacing:1.3px;color:#e5c58d;text-transform:uppercase;font-weight:750}
+    .media-meta h3{font:700 20px var(--display);letter-spacing:-.5px;margin:0}
+    .media-meta p{font-size:13px;line-height:1.7;color:#b3c2d0;margin:0}
+    .media-meta small{font-size:11px;color:#95acbc;margin-top:auto;padding-top:4px}
+    .media-services{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:21px}
+    .media-offer,.media-calendar{border:1px solid #ffffff23;background:#ffffff08;border-radius:13px;padding:24px}
+    .media-offer h3,.media-calendar h3{font:750 21px var(--display);letter-spacing:-.5px;margin:0 0 16px}
+    .media-pillbox{display:flex;flex-wrap:wrap;gap:8px}
+    .media-pillbox span{border:1px solid #e8c07852;background:#e8c07812;padding:9px 12px;color:#e2d3b6;border-radius:8px;font-size:12px}
+    .media-calendar ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .media-calendar li{display:grid;grid-template-columns:58px 1fr;gap:15px;align-items:start;color:#b9cbd4;font-size:12px;line-height:1.55}
+    .media-calendar li strong{color:#edd29b}
+    .media-cta{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+    .media-cta p{margin:0;color:#b4c9d1;font-size:13px;line-height:1.6;max-width:520px}
+    @media(max-width:960px){.media-studies{grid-template-columns:repeat(2,minmax(0,1fr))}.media-lead{grid-template-columns:1fr}.media-note{justify-self:start;max-width:none}.media-message strong{font-size:clamp(35px,5vw,47px)}}
+    @media(max-width:640px){.media-studies{grid-template-columns:1fr}.media-services{grid-template-columns:1fr}.media-art{min-height:340px;aspect-ratio:4 / 4.1}.media-message strong{font-size:42px}.media-offer,.media-calendar{padding:19px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.project{transition:none}}
   </style>
 </head>
@@ -66,7 +109,7 @@
   <header class="topbar">
     <div class="shell topinner">
       <a class="brand" href="#inicio" aria-label="Derick Marcones, voltar ao início"><span class="brandmark">DM</span>derick<span class="dot">.</span>dev</a>
-      <nav id="site-nav" class="links" aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#especialidades">Especialidades</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a></nav>
+      <nav id="site-nav" class="links" aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#social-media">Social Media</a><a href="#especialidades">Especialidades</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a></nav>
       <div class="header-actions"><a class="button button-outline" href="https://github.com/Derick-28" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="mobile-menu" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     </div>
   </header>
@@ -75,16 +118,16 @@
     <section class="hero shell" id="inicio">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Desenvolvedor de Software · Manaus/AM</div>
-          <h1>Software que move <em>resultados.</em></h1>
-          <p>Olá, eu sou <strong style="color:#f1f7fa">Derick Marcones</strong>. Desenvolvo soluções que conectam operações, pessoas e dados — de aplicações web a plataformas de gestão e dados.</p>
-          <div class="hero-ctas"><a class="button button-primary" href="#projetos">Explorar projetos <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button-outline" href="#contato">Vamos conversar <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="eyebrow">Desenvolvimento Web &amp; Criação Digital · Manaus/AM</div>
+          <h1>Ideias que viram <em>experiências digitais.</em></h1>
+          <p>Olá, eu sou <strong style="color:#f1f7fa">Derick Marcones</strong>. Desenvolvo sites e sistemas que resolvem problemas reais. Agora também exploro <strong style="color:#f1f7fa">design, conteúdo e estratégia para redes sociais</strong> — unindo tecnologia, criatividade e comunicação.</p>
+          <div class="hero-ctas"><a class="button button-primary" href="#projetos">Explorar projetos <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button-outline" href="#social-media">Explorar Social Media <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
         </div>
         <div class="hero-side" aria-hidden="true"><div class="orbit"><div class="orbit-core"><svg viewBox="0 0 120 120" fill="none"><path d="M43 32 15 60l28 28M77 32l28 28-28 28" stroke="#e8c078" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m68 20-17 80" stroke="#91c4d3" stroke-width="7" stroke-linecap="round"/></svg></div><div class="orbit-pill one"><span></span>C# / .NET</div><div class="orbit-pill two"><span></span>APIs & Dados</div><div class="orbit-pill three"><span></span>Soluções Web</div><div class="orbit-pill four"><span></span>Web Full Stack</div></div></div>
       </div>
       <span class="scroll-down">Scroll para explorar</span><span class="hero-index">PORTFÓLIO / 2026</span>
     </section>
-    <div class="shell"><hr class="divider"><div class="intro-strip"><div class="strip-cell"><div class="strip-label">Foco de atuação</div><div class="strip-value">Desenvolvimento Full Stack</div></div><div class="strip-cell"><div class="strip-label">Experiência aplicada</div><div class="strip-value">Web · Dados · Acessibilidade</div></div><div class="strip-cell"><div class="strip-label">O que me move</div><div class="strip-value">Tecnologia resolvendo problemas reais</div></div></div><hr class="divider"></div>
+    <div class="shell"><hr class="divider"><div class="intro-strip"><div class="strip-cell"><div class="strip-label">Foco de atuação</div><div class="strip-value">Web &amp; experiências digitais</div></div><div class="strip-cell"><div class="strip-label">Experiência aplicada</div><div class="strip-value">Sistemas · Design · Conteúdo</div></div><div class="strip-cell"><div class="strip-label">O que me move</div><div class="strip-value">Tecnologia resolvendo problemas reais</div></div></div><hr class="divider"></div>
 
     <section class="section shell" id="projetos">
       <div class="section-head"><div><div class="small-title">01 / Trabalho em prática</div><h2>Projetos em destaque<span style="color:var(--gold)">.</span></h2></div><p class="section-lead">Uma seleção de projetos próprios, iniciativas em parceria e experimentos técnicos. Cada projeto tem seu propósito e estágio de evolução.</p></div>
@@ -127,10 +170,77 @@
       <p class="note-project">As imagens acima são ilustrações conceituais das soluções, não capturas dos ambientes reais. Os projetos de trabalho e repositórios privados são apresentados apenas em nível geral, sem informações confidenciais.</p>
     </section>
 
-    <section class="section expertise" id="especialidades"><div class="shell"><div class="section-head"><div><div class="small-title">02 / Ferramentas de trabalho</div><h2>Tecnologias & domínio<span style="color:var(--gold)">.</span></h2></div><p class="section-lead">Uma base sólida de desenvolvimento com foco em arquitetura, integração de sistemas e operação no mundo real.</p></div><div class="skills-layout"><div><div class="quote" style="font-size:28px">Não é só entregar uma tela bonita. É construir um sistema que faz sentido na operação.</div></div><div><div class="skill-group"><h3>Backend</h3><p>C#, .NET 10, ASP.NET Core MVC, APIs REST, Entity Framework Core, autenticação e regras de negócio.</p></div><div class="skill-group"><h3>Frontend</h3><p>JavaScript, HTML, CSS, Bootstrap, Razor, Angular, React, TypeScript e interfaces responsivas.</p></div><div class="skill-group"><h3>Dados & Infra</h3><p>SQL Server, PostgreSQL, Supabase, Redis, RabbitMQ, IIS e serviços Windows.</p></div><div class="skill-group"><h3>Indústria</h3><p>Conhecimento de processos industriais, indicadores operacionais e integração de aplicações.</p></div></div></div></div></section>
 
-    <section class="section shell" id="sobre"><div class="about"><div><div class="small-title">03 / Quem está por trás</div><h2>Uma visão que vai além do código<span style="color:var(--gold)">.</span></h2><div class="quote">“Meu foco é traduzir problemas de operação em software útil, compreensível e confiável.”</div></div><div class="about-copy"><p>Sou desenvolvedor de sistemas, com experiência em ambientes industriais e no desenvolvimento de soluções web. Minha atuação une conhecimento de processos produtivos e tecnologia para estruturar sistemas que apoiam equipes, gestores e operações.</p><p>Curso <strong style="color:white">Engenharia de Software</strong> e mantenho projetos próprios e colaborativos nas áreas de gestão, serviços, análise de dados e impacto social. Gosto de transformar ideias em produtos testáveis, melhorar a experiência do usuário e evoluir a arquitetura conforme o problema exige.</p><div class="about-facts"><div class="about-fact"><span class="fact-num">01</span><span>Experiência no desenvolvimento e na manutenção de sistemas corporativos.</span></div><div class="about-fact"><span class="fact-num">02</span><span>Projetos próprios de gestão, APIs e visualização de dados.</span></div><div class="about-fact"><span class="fact-num">03</span><span>Conhecimento prático de processos industriais e integração entre sistemas.</span></div></div></div></div></section>
-    <section class="contact" id="contato"><div class="shell contact-layout"><div><div class="small-title">04 / Conecte-se</div><h2>Vamos construir<br><span style="color:var(--gold)">algo relevante?</span></h2><p>Quer conversar sobre desenvolvimento, sistemas corporativos ou oportunidades profissionais? Confira meus repositórios e entre em contato pelo GitHub.</p></div><div class="contact-links"><a class="button button-primary" href="https://github.com/Derick-28" target="_blank" rel="noopener noreferrer">Meu GitHub <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button-outline" href="#inicio">Voltar ao topo ↑</a></div></div></section>
+    <section class="section media-zone" id="social-media" aria-labelledby="media-title">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="small-title">02 / Criatividade em expansão</div><h2 id="media-title">Social Media <span style="color:var(--gold)">&amp; conteúdo.</span></h2></div>
+          <p class="section-lead">Da criação de produtos digitais à comunicação visual: projetos de tecnologia também precisam de boas histórias para alcançar pessoas.</p>
+        </div>
+        <div class="media-lead">
+          <p class="media-intro">Estou expandindo minha atuação para criação de peças digitais, textos para redes sociais e planejamento de conteúdo. Abaixo estão <strong style="color:#fff">três propostas visuais autorais</strong>, inspiradas em projetos que desenvolvo. A ideia é demonstrar direção criativa, hierarquia visual e clareza na mensagem.</p>
+          <div class="media-note"><strong>Transparência profissional:</strong> os exemplos abaixo são estudos conceituais feitos para este portfólio. Não são posts publicados, campanhas de clientes ou provas de resultados comerciais.</div>
+        </div>
+        <div class="media-studies">
+          <article class="media-study">
+            <div class="media-art media-art--katu" role="img" aria-label="Peça conceitual azul e lilás do Katu: cada criança tem seu jeito de ler">
+              <div class="media-topline"><span>✦ KATU / Leitura</span><span>01</span></div>
+              <div class="media-message">
+                <span class="media-sticker">Conceito educativo</span>
+                <strong>Cada criança tem seu jeito de ler.</strong>
+                <p>Mais autonomia, conforto visual e possibilidades na leitura.</p>
+              </div>
+              <span class="media-graphic media-graphic--book" aria-hidden="true">Aa</span>
+              <div class="media-signoff"><span>Leitura adaptativa</span><span>DESIGN + INCLUSÃO ↗</span></div>
+            </div>
+            <div class="media-meta"><div class="media-type">Estudo 01 / Conteúdo de impacto</div><h3>Educar e gerar identificação</h3><p>Conceito de publicação para apresentar benefícios de uma ferramenta de leitura acessível de forma clara e acolhedora.</p><small>Objetivo: reconhecimento • Formato: conceito para feed</small></div>
+          </article>
+          <article class="media-study">
+            <div class="media-art media-art--prosper" role="img" aria-label="Peça conceitual escura e dourada do Prosperium: decisões melhores começam com clareza">
+              <div class="media-topline"><span>PROSPERIUM / GESTÃO</span><span>02</span></div>
+              <div class="media-message">
+                <span class="media-sticker">Conceito institucional</span>
+                <strong>Decisões melhores começam com clareza.</strong>
+                <p>Organize os números. Enxergue o seu negócio.</p>
+              </div>
+              <div class="media-graphic media-graphic--chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="media-signoff"><span>Prosperium Gestão</span><span>CLAREZA EM DADOS ↗</span></div>
+            </div>
+            <div class="media-meta"><div class="media-type">Estudo 02 / Comunicação de produto</div><h3>Transformar recursos em valor</h3><p>Peça de apresentação de um software financeiro com foco no benefício para o público, não apenas nas funcionalidades.</p><small>Objetivo: interesse • Formato: conceito promocional</small></div>
+          </article>
+          <article class="media-study">
+            <div class="media-art media-art--rain" role="img" aria-label="Peça conceitual azul do Rain Monitor: o céu muda, seu plano também pode">
+              <div class="media-topline"><span>RAIN MONITOR / DADOS</span><span>03</span></div>
+              <div class="media-message">
+                <span class="media-sticker">Conceito informativo</span>
+                <strong>O céu muda. Seu plano também pode.</strong>
+                <p>Antes de sair, consulte a previsão dos próximos dias.</p>
+              </div>
+              <span class="media-graphic media-graphic--cloud" aria-hidden="true">☁</span>
+              <div class="media-signoff"><span>Planeje com informação</span><span>MANAUS &amp; REGIÃO ↗</span></div>
+            </div>
+            <div class="media-meta"><div class="media-type">Estudo 03 / Conteúdo útil</div><h3>Informar e estimular uso</h3><p>Proposta de conteúdo que conecta um problema do cotidiano a um painel meteorológico já desenvolvido.</p><small>Objetivo: utilidade • Formato: conceito para feed</small></div>
+          </article>
+        </div>
+        <div class="media-services">
+          <div class="media-offer"><h3>Frentes que estou desenvolvendo</h3><div class="media-pillbox"><span>Peças para feed e stories</span><span>Legendas e chamadas</span><span>Calendário editorial</span><span>Identidade visual</span><span>Conteúdo educativo</span><span>Análise de indicadores</span><span>Landing pages</span></div></div>
+          <div class="media-calendar">
+            <h3>Exemplo de mini planejamento</h3>
+            <ul>
+              <li><strong>SEG</strong><span>Apresentação: qual problema o projeto resolve?</span></li>
+              <li><strong>QUA</strong><span>Conteúdo educativo: dica prática para o público.</span></li>
+              <li><strong>SEX</strong><span>Demonstração: como a ferramenta funciona na prática.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="media-cta"><p>Meu diferencial é conectar <strong style="color:white">desenvolvimento, design e lógica de negócios</strong>. Estou construindo experiência prática em Social Media e aberto a projetos freelance com escopo definido.</p><a class="button button-primary" href="#contato">Conversar sobre um projeto ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section expertise" id="especialidades"><div class="shell"><div class="section-head"><div><div class="small-title">03 / Ferramentas de trabalho</div><h2>Tecnologias & domínio<span style="color:var(--gold)">.</span></h2></div><p class="section-lead">Uma base sólida de desenvolvimento com foco em arquitetura, integração de sistemas e operação no mundo real.</p></div><div class="skills-layout"><div><div class="quote" style="font-size:28px">Não é só entregar uma tela bonita. É construir um sistema que faz sentido na operação.</div></div><div><div class="skill-group"><h3>Backend</h3><p>C#, .NET 10, ASP.NET Core MVC, APIs REST, Entity Framework Core, autenticação e regras de negócio.</p></div><div class="skill-group"><h3>Frontend</h3><p>JavaScript, HTML, CSS, Bootstrap, Razor, Angular, React, TypeScript e interfaces responsivas.</p></div><div class="skill-group"><h3>Dados & Infra</h3><p>SQL Server, PostgreSQL, Supabase, Redis, RabbitMQ, IIS e serviços Windows.</p></div><div class="skill-group"><h3>Indústria</h3><p>Conhecimento de processos industriais, indicadores operacionais e integração de aplicações.</p></div></div></div></div></section>
+
+    <section class="section shell" id="sobre"><div class="about"><div><div class="small-title">04 / Quem está por trás</div><h2>Uma visão que vai além do código<span style="color:var(--gold)">.</span></h2><div class="quote">“Meu foco é traduzir problemas de operação em software útil, compreensível e confiável.”</div></div><div class="about-copy"><p>Sou desenvolvedor de sistemas, com experiência em ambientes industriais e no desenvolvimento de soluções web. Minha atuação une conhecimento de processos produtivos e tecnologia para estruturar sistemas que apoiam equipes, gestores e operações. Também estou expandindo meus estudos para design, criação de conteúdo e comunicação digital.</p><p>Curso <strong style="color:white">Engenharia de Software</strong> e mantenho projetos próprios e colaborativos nas áreas de gestão, serviços, análise de dados e impacto social. Gosto de transformar ideias em produtos testáveis, melhorar a experiência do usuário e evoluir a arquitetura conforme o problema exige.</p><div class="about-facts"><div class="about-fact"><span class="fact-num">01</span><span>Experiência no desenvolvimento e na manutenção de sistemas corporativos.</span></div><div class="about-fact"><span class="fact-num">02</span><span>Projetos próprios de gestão, APIs e visualização de dados.</span></div><div class="about-fact"><span class="fact-num">03</span><span>Conhecimento de processos industriais e estudos de conteúdo e comunicação visual para redes sociais.</span></div></div></div></div></section>
+    <section class="contact" id="contato"><div class="shell contact-layout"><div><div class="small-title">05 / Conecte-se</div><h2>Vamos construir<br><span style="color:var(--gold)">algo relevante?</span></h2><p>Quer conversar sobre sites, sistemas, conteúdo para redes sociais ou uma oportunidade freelancer? Conheça meus projetos e entre em contato pelo GitHub. Social Media é uma área em que estou construindo experiência.</p></div><div class="contact-links"><a class="button button-primary" href="https://github.com/Derick-28" target="_blank" rel="noopener noreferrer">Meu GitHub <svg class="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button-outline" href="#inicio">Voltar ao topo ↑</a></div></div></section>
   </main>
   <footer class="footer"><div class="shell footer-inner"><span>© 2026 Derick Marcones. Desenvolvimento com propósito.</span><span>Manaus · Amazonas · Brasil <span aria-hidden="true" style="padding:0 6px;color:var(--gold)">/</span> <a href="https://github.com/Derick-28" target="_blank" rel="noopener noreferrer">GitHub</a></span></div></footer>
 
