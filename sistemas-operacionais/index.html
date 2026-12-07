@@ -1,0 +1,1322 @@
+<!-- Estudo: Declara que o documento usa HTML5. -->
+<!DOCTYPE html>
+<!-- Estudo: Inicia o documento e define seu idioma. -->
+<html lang="pt-BR">
+<!-- Estudo: Agrupa as configurações da página. -->
+<head>
+    <!-- Estudo: Fornece uma configuração ou informação ao navegador. -->
+    <meta charset="UTF-8">
+    <!-- Estudo: Fornece uma configuração ou informação ao navegador. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Estudo: Fornece uma configuração ou informação ao navegador. -->
+    <meta name="description" content="Resumo ilustrado dos principais conceitos de Sistemas Operacionais.">
+    <!-- Estudo: Define um título para a página ou para o desenho. -->
+    <title>Trabalho de Sistemas Operacionais</title>
+
+    <!-- Estudo: Abre o bloco de CSS. -->
+    <style>
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        * {
+            /* Estudo: Configura a propriedade box-sizing. */
+            box-sizing: border-box;
+            /* Estudo: Define o espaço externo. */
+            margin: 0;
+            /* Estudo: Define o espaço interno. */
+            padding: 0;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        :root {
+            /* Estudo: Guarda um valor reutilizável na variável azul-escuro. */
+            --azul-escuro: #071426;
+            /* Estudo: Guarda um valor reutilizável na variável azul-card. */
+            --azul-card: #10233d;
+            /* Estudo: Guarda um valor reutilizável na variável azul-claro. */
+            --azul-claro: #39a8ff;
+            /* Estudo: Guarda um valor reutilizável na variável ciano. */
+            --ciano: #53e2d1;
+            /* Estudo: Guarda um valor reutilizável na variável amarelo. */
+            --amarelo: #ffc857;
+            /* Estudo: Guarda um valor reutilizável na variável branco. */
+            --branco: #f4f8ff;
+            /* Estudo: Guarda um valor reutilizável na variável cinza. */
+            --cinza: #abc0d8;
+            /* Estudo: Guarda um valor reutilizável na variável borda. */
+            --borda: rgba(83, 226, 209, 0.25);
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        html {
+            /* Estudo: Configura a propriedade scroll-behavior. */
+            scroll-behavior: smooth;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        body {
+            /* Estudo: Define o fundo. */
+            background: var(--azul-escurjo);
+            /* Estudo: Define a cor do texto. */
+            color: var(--branco);
+            /* Estudo: Escolhe a fonte. */
+            font-family: Arial, Helvetica, sans-serif;
+            /* Estudo: Configura a propriedade line-height. */
+            line-height: 1.7;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        header {
+            /* Estudo: Configura a propriedade min-height. */
+            min-height: 85vh;
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: grid;
+            /* Estudo: Configura a propriedade place-items. */
+            place-items: center;
+            /* Estudo: Define o espaço interno. */
+            padding: 2rem;
+            /* Estudo: Configura a propriedade text-align. */
+            text-align: center;
+            /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+            background:
+                /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+                radial-gradient(circle at 15% 25%, rgba(57, 168, 255, 0.24), transparent 28%),
+                /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+                radial-gradient(circle at 85% 70%, rgba(83, 226, 209, 0.16), transparent 30%),
+                /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+                linear-gradient(135deg, #06101e, #0c2747);
+            /* Estudo: Configura a propriedade position. */
+            position: relative;
+            /* Estudo: Configura a propriedade overflow. */
+            overflow: hidden;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        header::before,
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        header::after {
+            /* Estudo: Configura a propriedade content. */
+            content: "";
+            /* Estudo: Configura a propriedade position. */
+            position: absolute;
+            /* Estudo: Define a largura. */
+            width: 320px;
+            /* Estudo: Configura a propriedade height. */
+            height: 320px;
+            /* Estudo: Define a borda. */
+            border: 1px solid rgba(83, 226, 209, 0.18);
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 50%;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        header::before { top: -130px; left: -90px; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        header::after { right: -110px; bottom: -160px; }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .hero {
+            /* Estudo: Limita a largura. */
+            max-width: 850px;
+            /* Estudo: Configura a propriedade position. */
+            position: relative;
+            /* Estudo: Configura a propriedade z-index. */
+            z-index: 1;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .etiqueta {
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: inline-block;
+            /* Estudo: Define a cor do texto. */
+            color: var(--ciano);
+            /* Estudo: Define a borda. */
+            border: 1px solid var(--ciano);
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 999px;
+            /* Estudo: Define o espaço interno. */
+            padding: 0.35rem 1rem;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 0.85rem;
+            /* Estudo: Configura a propriedade font-weight. */
+            font-weight: bold;
+            /* Estudo: Configura a propriedade letter-spacing. */
+            letter-spacing: 0.12rem;
+            /* Estudo: Configura a propriedade text-transform. */
+            text-transform: uppercase;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 1.5rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        h1 {
+            /* Estudo: Define o tamanho das letras. */
+            font-size: clamp(2.6rem, 8vw, 5.5rem);
+            /* Estudo: Configura a propriedade line-height. */
+            line-height: 1.05;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 1.25rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .hero p {
+            /* Estudo: Limita a largura. */
+            max-width: 680px;
+            /* Estudo: Define o espaço externo. */
+            margin: 0 auto 2rem;
+            /* Estudo: Define a cor do texto. */
+            color: var(--cinza);
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 1.1rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .botao {
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: inline-block;
+            /* Estudo: Define o fundo. */
+            background: var(--ciano);
+            /* Estudo: Define a cor do texto. */
+            color: #04111e;
+            /* Estudo: Define o espaço interno. */
+            padding: 0.8rem 1.4rem;
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 8px;
+            /* Estudo: Configura a propriedade text-decoration. */
+            text-decoration: none;
+            /* Estudo: Configura a propriedade font-weight. */
+            font-weight: bold;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        nav {
+            /* Estudo: Configura a propriedade position. */
+            position: sticky;
+            /* Estudo: Configura a propriedade top. */
+            top: 0;
+            /* Estudo: Configura a propriedade z-index. */
+            z-index: 10;
+            /* Estudo: Define o fundo. */
+            background: rgba(7, 20, 38, 0.94);
+            /* Estudo: Configura a propriedade border-bottom. */
+            border-bottom: 1px solid var(--borda);
+            /* Estudo: Configura a propriedade backdrop-filter. */
+            backdrop-filter: blur(10px);
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .menu {
+            /* Estudo: Limita a largura. */
+            max-width: 1180px;
+            /* Estudo: Define o espaço externo. */
+            margin: auto;
+            /* Estudo: Define o espaço interno. */
+            padding: 0.8rem 1.2rem;
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: flex;
+            /* Estudo: Configura a propriedade gap. */
+            gap: 0.8rem;
+            /* Estudo: Configura a propriedade overflow-x. */
+            overflow-x: auto;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .menu a {
+            /* Estudo: Define a cor do texto. */
+            color: var(--cinza);
+            /* Estudo: Configura a propriedade text-decoration. */
+            text-decoration: none;
+            /* Estudo: Configura a propriedade white-space. */
+            white-space: nowrap;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 0.9rem;
+            /* Estudo: Define o espaço interno. */
+            padding: 0.35rem 0.65rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .menu a:hover { color: var(--ciano); }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        main {
+            /* Estudo: Limita a largura. */
+            max-width: 1180px;
+            /* Estudo: Define o espaço externo. */
+            margin: auto;
+            /* Estudo: Define o espaço interno. */
+            padding: 5rem 1.5rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .introducao {
+            /* Estudo: Limita a largura. */
+            max-width: 780px;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 3rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .introducao h2 {
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 2.2rem;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 0.75rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        .introducao p,
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .texto p { color: var(--cinza); }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .topicos {
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: grid;
+            /* Estudo: Configura a propriedade gap. */
+            gap: 2rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .topico {
+            /* Estudo: Define o fundo. */
+            background: linear-gradient(145deg, rgba(16, 35, 61, 0.98), rgba(10, 27, 48, 0.98));
+            /* Estudo: Define a borda. */
+            border: 1px solid var(--borda);
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 18px;
+            /* Estudo: Define o espaço interno. */
+            padding: clamp(1.25rem, 4vw, 2.25rem);
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: grid;
+            /* Estudo: Define as colunas da grade. */
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+            /* Estudo: Configura a propriedade align-items. */
+            align-items: center;
+            /* Estudo: Configura a propriedade gap. */
+            gap: 2.5rem;
+            /* Estudo: Configura a propriedade scroll-margin-top. */
+            scroll-margin-top: 5rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .topico:nth-child(even) .imagem { order: -1; }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .numero {
+            /* Estudo: Define a cor do texto. */
+            color: var(--amarelo);
+            /* Estudo: Configura a propriedade font-weight. */
+            font-weight: bold;
+            /* Estudo: Configura a propriedade letter-spacing. */
+            letter-spacing: 0.08rem;
+            /* Estudo: Configura a propriedade text-transform. */
+            text-transform: uppercase;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 0.8rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .texto h2 {
+            /* Estudo: Define o tamanho das letras. */
+            font-size: clamp(1.5rem, 4vw, 2.15rem);
+            /* Estudo: Configura a propriedade line-height. */
+            line-height: 1.2;
+            /* Estudo: Define o espaço externo. */
+            margin: 0.4rem 0 1rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .destaques {
+            /* Estudo: Configura a propriedade margin-top. */
+            margin-top: 1.2rem;
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: flex;
+            /* Estudo: Configura a propriedade flex-wrap. */
+            flex-wrap: wrap;
+            /* Estudo: Configura a propriedade gap. */
+            gap: 0.55rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .destaques span {
+            /* Estudo: Define o fundo. */
+            background: rgba(57, 168, 255, 0.12);
+            /* Estudo: Define a borda. */
+            border: 1px solid rgba(57, 168, 255, 0.28);
+            /* Estudo: Define a cor do texto. */
+            color: #cdeaff;
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 999px;
+            /* Estudo: Define o espaço interno. */
+            padding: 0.25rem 0.7rem;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 0.82rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .imagem {
+            /* Estudo: Define o fundo. */
+            background: #08182b;
+            /* Estudo: Define a borda. */
+            border: 1px solid rgba(83, 226, 209, 0.2);
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 14px;
+            /* Estudo: Define o espaço interno. */
+            padding: 1rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .imagem svg {
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: block;
+            /* Estudo: Define a largura. */
+            width: 100%;
+            /* Estudo: Configura a propriedade height. */
+            height: auto;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .imagem figcaption {
+            /* Estudo: Define a cor do texto. */
+            color: var(--cinza);
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 0.78rem;
+            /* Estudo: Configura a propriedade text-align. */
+            text-align: center;
+            /* Estudo: Configura a propriedade margin-top. */
+            margin-top: 0.6rem;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .svg-text { fill: #eaf5ff; font: 600 12px Arial, sans-serif; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .svg-small { fill: #abc0d8; font: 10px Arial, sans-serif; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .linha { stroke: #53e2d1; stroke-width: 2; fill: none; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .linha-azul { stroke: #39a8ff; stroke-width: 2; fill: none; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa { fill: #163858; stroke: #39a8ff; stroke-width: 1.5; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa-verde { fill: #12463f; stroke: #53e2d1; stroke-width: 1.5; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa-amarela { fill: #54431c; stroke: #ffc857; stroke-width: 1.5; }
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa-vermelha { fill: #4c2530; stroke: #ff7188; stroke-width: 1.5; }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        footer {
+            /* Estudo: Configura a propriedade text-align. */
+            text-align: center;
+            /* Estudo: Define o espaço interno. */
+            padding: 3rem 1.5rem;
+            /* Estudo: Configura a propriedade border-top. */
+            border-top: 1px solid var(--borda);
+            /* Estudo: Define a cor do texto. */
+            color: var(--cinza);
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica regras quando a largura da tela atende à condição. */
+        @media (max-width: 800px) {
+            /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+            .topico { grid-template-columns: 1fr; }
+            /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+            .topico:nth-child(even) .imagem { order: initial; }
+            /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+            header { min-height: 70vh; }
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Comentário que identifica esta parte da folha de estilos. */
+        /* Estilo simples utilizado no trabalho */
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        body {
+            /* Estudo: Define o fundo. */
+            background: #f2f2f2;
+            /* Estudo: Define a cor do texto. */
+            color: #222;
+            /* Estudo: Escolhe a fonte. */
+            font-family: Arial, sans-serif;
+            /* Estudo: Configura a propriedade line-height. */
+            line-height: 1.5;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        header {
+            /* Estudo: Configura a propriedade min-height. */
+            min-height: auto;
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: block;
+            /* Estudo: Define o espaço interno. */
+            padding: 45px 20px;
+            /* Estudo: Define o fundo. */
+            background: #1f4e79;
+            /* Estudo: Define a cor do texto. */
+            color: white;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        header::before,
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        header::after,
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        .etiqueta,
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .botao {
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: none;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .hero {
+            /* Estudo: Limita a largura. */
+            max-width: 900px;
+            /* Estudo: Define o espaço externo. */
+            margin: auto;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        h1 {
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 38px;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 12px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .hero p {
+            /* Estudo: Limita a largura. */
+            max-width: 800px;
+            /* Estudo: Define o espaço externo. */
+            margin: 0 auto;
+            /* Estudo: Define a cor do texto. */
+            color: white;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 17px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        nav {
+            /* Estudo: Configura a propriedade position. */
+            position: static;
+            /* Estudo: Define o fundo. */
+            background: #d9eaf7;
+            /* Estudo: Configura a propriedade border-bottom. */
+            border-bottom: 1px solid #9dbbd3;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .menu {
+            /* Estudo: Limita a largura. */
+            max-width: 1000px;
+            /* Estudo: Define o espaço interno. */
+            padding: 10px;
+            /* Estudo: Configura a propriedade justify-content. */
+            justify-content: center;
+            /* Estudo: Configura a propriedade flex-wrap. */
+            flex-wrap: wrap;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .menu a {
+            /* Estudo: Define a cor do texto. */
+            color: #163a59;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 14px;
+            /* Estudo: Configura a propriedade text-decoration. */
+            text-decoration: underline;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        main {
+            /* Estudo: Limita a largura. */
+            max-width: 1000px;
+            /* Estudo: Define o espaço interno. */
+            padding: 35px 20px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .introducao {
+            /* Estudo: Limita a largura. */
+            max-width: none;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 25px;
+            /* Estudo: Define o espaço interno. */
+            padding: 20px;
+            /* Estudo: Define o fundo. */
+            background: white;
+            /* Estudo: Configura a propriedade border-left. */
+            border-left: 5px solid #1f4e79;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .introducao h2 {
+            /* Estudo: Define a cor do texto. */
+            color: #1f4e79;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 26px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        .introducao p,
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .texto p {
+            /* Estudo: Define a cor do texto. */
+            color: #333;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .topicos {
+            /* Estudo: Escolhe a forma de organizar os elementos. */
+            display: block;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .topico {
+            /* Estudo: Define o fundo. */
+            background: white;
+            /* Estudo: Define a cor do texto. */
+            color: #222;
+            /* Estudo: Define a borda. */
+            border: 1px solid #ccc;
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 4px;
+            /* Estudo: Define o espaço interno. */
+            padding: 22px;
+            /* Estudo: Configura a propriedade margin-bottom. */
+            margin-bottom: 22px;
+            /* Estudo: Define as colunas da grade. */
+            grid-template-columns: 1fr 360px;
+            /* Estudo: Configura a propriedade gap. */
+            gap: 25px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .topico:nth-child(even) .imagem {
+            /* Estudo: Configura a propriedade order. */
+            order: initial;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .numero {
+            /* Estudo: Define a cor do texto. */
+            color: #555;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 13px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .texto h2 {
+            /* Estudo: Define a cor do texto. */
+            color: #1f4e79;
+            /* Estudo: Define o tamanho das letras. */
+            font-size: 24px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .destaques span {
+            /* Estudo: Define o fundo. */
+            background: #e8f1f8;
+            /* Estudo: Define a cor do texto. */
+            color: #173b59;
+            /* Estudo: Define a borda. */
+            border: 1px solid #aac4d8;
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 3px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .imagem {
+            /* Estudo: Define o fundo. */
+            background: #f7f7f7;
+            /* Estudo: Define a borda. */
+            border: 1px solid #ccc;
+            /* Estudo: Configura a propriedade border-radius. */
+            border-radius: 3px;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Comentário que identifica esta parte da folha de estilos. */
+        /* Cores dos desenhos adaptadas para o fundo claro */
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .svg-text {
+            /* Estudo: Define a cor de preenchimento do SVG. */
+            fill: #18354d;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .svg-small {
+            /* Estudo: Define a cor de preenchimento do SVG. */
+            fill: #465d70;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa {
+            /* Estudo: Define a cor de preenchimento do SVG. */
+            fill: #d9ecfa;
+            /* Estudo: Define a cor do traço do SVG. */
+            stroke: #2479b5;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa-verde {
+            /* Estudo: Define a cor de preenchimento do SVG. */
+            fill: #d8f1e8;
+            /* Estudo: Define a cor do traço do SVG. */
+            stroke: #21836f;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa-amarela {
+            /* Estudo: Define a cor de preenchimento do SVG. */
+            fill: #fff0bd;
+            /* Estudo: Define a cor do traço do SVG. */
+            stroke: #b47b00;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .caixa-vermelha {
+            /* Estudo: Define a cor de preenchimento do SVG. */
+            fill: #f9dce1;
+            /* Estudo: Define a cor do traço do SVG. */
+            stroke: #b84a5d;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .linha {
+            /* Estudo: Define a cor do traço do SVG. */
+            stroke: #21836f;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        .linha-azul {
+            /* Estudo: Define a cor do traço do SVG. */
+            stroke: #2479b5;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Continua o seletor ou o valor definido neste bloco. */
+        .imagem figcaption,
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        footer {
+            /* Estudo: Define a cor do texto. */
+            color: #555;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+        footer {
+            /* Estudo: Define o fundo. */
+            background: #ddd;
+            /* Estudo: Configura a propriedade border-top. */
+            border-top: 1px solid #bbb;
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+
+        /* Estudo: Aplica regras quando a largura da tela atende à condição. */
+        @media (max-width: 760px) {
+            /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+            h1 { font-size: 30px; }
+            /* Estudo: Aplica estilos aos elementos selecionados nesta regra. */
+            .topico { grid-template-columns: 1fr; }
+        /* Estudo: Fecha o bloco de regras atual. */
+        }
+    <!-- Estudo: Fecha o elemento style. -->
+    </style>
+<!-- Estudo: Fecha o elemento head. -->
+</head>
+
+<!-- Estudo: Contém o conteúdo exibido no navegador. -->
+<body>
+    <!-- Estudo: Cria o cabeçalho. -->
+    <header>
+        <!-- Estudo: Agrupa elementos para organizar o layout. -->
+        <div class="hero">
+            <!-- Estudo: Marca um trecho curto de texto. -->
+            <span class="etiqueta">Trabalho acadêmico</span>
+            <!-- Estudo: Exibe o título principal. -->
+            <h1>Sistemas Operacionais</h1>
+            <!-- Estudo: Exibe um parágrafo. -->
+            <p>Guia ilustrado sobre escalonamento de processos, gerenciamento de memória, substituição de páginas, multiprocessamento e alocação de arquivos.</p>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id conteudo. -->
+            <a class="botao" href="#conteudo">Iniciar estudo</a>
+        <!-- Estudo: Fecha o elemento div. -->
+        </div>
+    <!-- Estudo: Fecha o elemento header. -->
+    </header>
+
+    <!-- Estudo: Agrupa os links do menu. -->
+    <nav aria-label="Navegação entre os assuntos">
+        <!-- Estudo: Agrupa elementos para organizar o layout. -->
+        <div class="menu">
+            <!-- Estudo: Leva o leitor à parte da página que tem o id fcfs. -->
+            <a href="#fcfs">FCFS e SJF</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id round-robin. -->
+            <a href="#round-robin">Round Robin</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id mlfq. -->
+            <a href="#mlfq">MLFQ</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id paginacao. -->
+            <a href="#paginacao">Paginação</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id tlb. -->
+            <a href="#tlb">TLB</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id segmentacao. -->
+            <a href="#segmentacao">Segmentação</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id page-fault. -->
+            <a href="#page-fault">Page Fault</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id fifo. -->
+            <a href="#fifo">FIFO e Ótimo</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id lru. -->
+            <a href="#lru">LRU e Relógio</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id thrashing. -->
+            <a href="#thrashing">Thrashing</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id multiprocessamento. -->
+            <a href="#multiprocessamento">Multiprocessamento</a>
+            <!-- Estudo: Leva o leitor à parte da página que tem o id alocacao. -->
+            <a href="#alocacao">Alocação</a>
+        <!-- Estudo: Fecha o elemento div. -->
+        </div>
+    <!-- Estudo: Fecha o elemento nav. -->
+    </nav>
+
+    <!-- Estudo: Marca o conteúdo principal. -->
+    <main id="conteudo">
+        <!-- Estudo: Agrupa elementos para organizar o layout. -->
+        <div class="introducao">
+            <!-- Estudo: Marca um trecho curto de texto. -->
+            <span class="etiqueta">Resumo visual</span>
+            <!-- Estudo: Exibe um título de seção. -->
+            <h2>Como o sistema operacional organiza os recursos</h2>
+            <!-- Estudo: Exibe um parágrafo. -->
+            <p>O sistema operacional controla o processador, a memória e os dispositivos. Os tópicos abaixo mostram as principais técnicas utilizadas para distribuir esses recursos com eficiência.</p>
+        <!-- Estudo: Fecha o elemento div. -->
+        </div>
+
+        <!-- Estudo: Agrupa elementos para organizar o layout. -->
+        <div class="topicos">
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="fcfs">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 01</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Escalonamento FCFS e SJF</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p><strong>FCFS</strong> executa os processos na ordem em que chegam. É simples, mas um processo longo pode atrasar todos os seguintes. <strong>SJF</strong> escolhe primeiro o processo com a menor rajada de CPU, reduzindo o tempo médio de espera, porém exige uma estimativa da duração.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Fila de prontos</span><span>Rajada de CPU</span><span>Tempo de espera</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img1-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img1-title">Comparação entre as filas FCFS e SJF</title>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="18" y="28" class="svg-text">FCFS — ordem de chegada</text>
+                        <!-- Estudo: Monta o diagrama com rect. As coordenadas posicionam cada item. -->
+                        <rect x="18" y="44" width="96" height="46" rx="7" class="caixa"/><rect x="126" y="44" width="96" height="46" rx="7" class="caixa"/><rect x="234" y="44" width="96" height="46" rx="7" class="caixa"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="50" y="72" class="svg-text">P1: 8</text><text x="158" y="72" class="svg-text">P2: 2</text><text x="266" y="72" class="svg-text">P3: 4</text>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="18" y="126" class="svg-text">SJF — menor processo primeiro</text>
+                        <!-- Estudo: Monta o diagrama com rect. As coordenadas posicionam cada item. -->
+                        <rect x="18" y="142" width="96" height="46" rx="7" class="caixa-verde"/><rect x="126" y="142" width="96" height="46" rx="7" class="caixa-verde"/><rect x="234" y="142" width="96" height="46" rx="7" class="caixa-verde"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="50" y="170" class="svg-text">P2: 2</text><text x="158" y="170" class="svg-text">P3: 4</text><text x="266" y="170" class="svg-text">P1: 8</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Ordem de execução dos processos.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="round-robin">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 02</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Escalonamento Circular (Round Robin)</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>O Round Robin distribui uma fatia de tempo chamada <strong>quantum</strong> para cada processo. Quando o quantum termina, o processo volta ao final da fila se ainda não concluiu. É muito usado em sistemas interativos por proporcionar uma divisão justa da CPU.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Preemptivo</span><span>Quantum</span><span>Tempo compartilhado</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img2-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img2-title">Fila circular do algoritmo Round Robin</title>
+                        <!-- Estudo: Monta o diagrama com circle. As coordenadas posicionam cada item. -->
+                        <circle cx="180" cy="106" r="68" class="linha"/>
+                        <!-- Estudo: Monta o diagrama com circle. As coordenadas posicionam cada item. -->
+                        <circle cx="180" cy="38" r="25" class="caixa"/><circle cx="248" cy="106" r="25" class="caixa"/><circle cx="180" cy="174" r="25" class="caixa"/><circle cx="112" cy="106" r="25" class="caixa"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="170" y="43" class="svg-text">P1</text><text x="238" y="111" class="svg-text">P2</text><text x="170" y="179" class="svg-text">P3</text><text x="102" y="111" class="svg-text">P4</text>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="150" y="104" class="svg-text">quantum</text><text x="166" y="120" class="svg-small">= 2 ms</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Cada processo recebe o mesmo quantum.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="mlfq">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 03</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Múltiplas Filas (MLFQ)</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>A <strong>Multilevel Feedback Queue</strong> organiza os processos em filas com diferentes prioridades. Processos interativos permanecem nas filas superiores; processos que consomem muita CPU descem de nível. O envelhecimento pode elevar processos para evitar starvation.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Prioridades</span><span>Feedback</span><span>Envelhecimento</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img3-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img3-title">Três filas com diferentes níveis de prioridade</title>
+                        <!-- Estudo: Monta o diagrama com text, rect. As coordenadas posicionam cada item. -->
+                        <text x="18" y="34" class="svg-text">Alta prioridade</text><rect x="130" y="14" width="190" height="42" rx="8" class="caixa-verde"/><text x="158" y="40" class="svg-text">P1</text><text x="220" y="40" class="svg-text">P4</text>
+                        <!-- Estudo: Monta o diagrama com text, rect. As coordenadas posicionam cada item. -->
+                        <text x="18" y="104" class="svg-text">Média</text><rect x="130" y="82" width="190" height="42" rx="8" class="caixa"/><text x="158" y="108" class="svg-text">P2</text><text x="220" y="108" class="svg-text">P5</text>
+                        <!-- Estudo: Monta o diagrama com text, rect. As coordenadas posicionam cada item. -->
+                        <text x="18" y="174" class="svg-text">Baixa</text><rect x="130" y="150" width="190" height="42" rx="8" class="caixa-amarela"/><text x="158" y="176" class="svg-text">P3</text><text x="220" y="176" class="svg-text">P6</text>
+                        <!-- Estudo: Monta o diagrama com path. As coordenadas posicionam cada item. -->
+                        <path d="M330 38 L342 38 L342 170 L330 170" class="linha"/><path d="M330 160 L342 174 L354 160" class="linha"/>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Os processos podem mudar de prioridade.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="paginacao">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 04</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Paginação Básica e MMU</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>A paginação divide a memória virtual em <strong>páginas</strong> e a memória física em <strong>quadros</strong> do mesmo tamanho. A MMU traduz o endereço virtual produzido pela CPU em endereço físico usando a tabela de páginas.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Páginas</span><span>Quadros</span><span>Tradução de endereço</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img4-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img4-title">Tradução de endereço virtual pela MMU</title>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="16" y="72" width="72" height="58" rx="8" class="caixa"/><text x="35" y="97" class="svg-text">CPU</text><text x="27" y="115" class="svg-small">virtual</text>
+                        <!-- Estudo: Monta o diagrama com path, polygon. As coordenadas posicionam cada item. -->
+                        <path d="M88 101 H132" class="linha"/><polygon points="132,95 144,101 132,107" fill="#53e2d1"/>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="144" y="58" width="78" height="86" rx="8" class="caixa-amarela"/><text x="168" y="92" class="svg-text">MMU</text><text x="155" y="112" class="svg-small">página → quadro</text>
+                        <!-- Estudo: Monta o diagrama com path, polygon. As coordenadas posicionam cada item. -->
+                        <path d="M222 101 H266" class="linha"/><polygon points="266,95 278,101 266,107" fill="#53e2d1"/>
+                        <!-- Estudo: Monta o diagrama com rect, line, text. As coordenadas posicionam cada item. -->
+                        <rect x="278" y="38" width="62" height="126" rx="8" class="caixa-verde"/><line x1="278" y1="80" x2="340" y2="80" class="linha"/><line x1="278" y1="122" x2="340" y2="122" class="linha"/><text x="291" y="62" class="svg-small">RAM 0</text><text x="291" y="104" class="svg-small">RAM 1</text><text x="291" y="146" class="svg-small">RAM 2</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>A MMU conecta o espaço virtual à RAM.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="tlb">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 05</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Tabela Invertida e Cache TLB</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>A tabela invertida possui uma entrada para cada quadro físico, economizando memória. A <strong>TLB</strong> é um cache rápido que guarda traduções recentes. Um TLB hit evita consultar a tabela; um TLB miss exige uma nova busca.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>TLB hit</span><span>TLB miss</span><span>Tabela invertida</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img5-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img5-title">Consulta de endereço no cache TLB</title>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="16" y="72" width="66" height="54" rx="8" class="caixa"/><text x="29" y="104" class="svg-text">CPU</text>
+                        <!-- Estudo: Monta o diagrama com path, rect, text, line. As coordenadas posicionam cada item. -->
+                        <path d="M82 99 H122" class="linha"/><rect x="122" y="40" width="82" height="118" rx="8" class="caixa-verde"/><text x="147" y="64" class="svg-text">TLB</text><line x1="122" y1="78" x2="204" y2="78" class="linha"/><text x="136" y="99" class="svg-small">p1 → q4</text><text x="136" y="120" class="svg-small">p2 → q1</text><text x="136" y="141" class="svg-small">p5 → q8</text>
+                        <!-- Estudo: Monta o diagrama com path, rect, text, line. As coordenadas posicionam cada item. -->
+                        <path d="M204 99 H244" class="linha"/><rect x="244" y="28" width="98" height="142" rx="8" class="caixa-amarela"/><text x="259" y="56" class="svg-text">Tabela</text><text x="257" y="73" class="svg-text">invertida</text><line x1="244" y1="88" x2="342" y2="88" class="linha"/><text x="263" y="112" class="svg-small">quadro 0</text><text x="263" y="134" class="svg-small">quadro 1</text><text x="263" y="156" class="svg-small">quadro 2</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>A TLB acelera traduções frequentes.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="segmentacao">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 06</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Segmentação de Memória</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>A segmentação divide um programa em partes lógicas de tamanhos diferentes, como código, dados, heap e pilha. Cada segmento possui uma base e um limite. Ela facilita proteção e compartilhamento, mas pode causar fragmentação externa.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Base</span><span>Limite</span><span>Fragmentação externa</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img6-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img6-title">Segmentos de tamanhos diferentes na memória</title>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="30" y="22" width="120" height="46" class="caixa"/><text x="70" y="50" class="svg-text">Código</text>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="30" y="76" width="120" height="30" class="caixa-verde"/><text x="75" y="96" class="svg-text">Dados</text>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="30" y="114" width="120" height="66" class="caixa-amarela"/><text x="76" y="151" class="svg-text">Heap</text>
+                        <!-- Estudo: Monta o diagrama com path. As coordenadas posicionam cada item. -->
+                        <path d="M150 45 H215" class="linha"/><path d="M150 91 H245" class="linha"/><path d="M150 147 H195" class="linha"/>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="215" y="20" width="110" height="50" class="caixa"/><text x="248" y="50" class="svg-small">base 100</text>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="245" y="78" width="84" height="34" class="caixa-verde"/><text x="258" y="99" class="svg-small">base 430</text>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="195" y="126" width="140" height="60" class="caixa-amarela"/><text x="235" y="160" class="svg-small">base 800</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Segmentos representam partes lógicas do programa.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="page-fault">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 07</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Paginação sob Demanda e Page Fault</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>Na paginação sob demanda, uma página só é carregada quando o processo tenta acessá-la. Se ela não estiver na RAM ocorre um <strong>page fault</strong>: o sistema pausa o processo, busca a página no disco, coloca-a em um quadro e retoma a execução.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Memória virtual</span><span>Disco</span><span>Interrupção</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img7-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img7-title">Tratamento de uma falta de página</title>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="15" y="76" width="66" height="52" rx="8" class="caixa"/><text x="27" y="107" class="svg-text">CPU</text>
+                        <!-- Estudo: Monta o diagrama com path, rect, text. As coordenadas posicionam cada item. -->
+                        <path d="M81 102 H122" class="linha"/><rect x="122" y="46" width="86" height="112" rx="8" class="caixa-vermelha"/><text x="137" y="91" class="svg-text">PAGE</text><text x="137" y="110" class="svg-text">FAULT!</text>
+                        <!-- Estudo: Monta o diagrama com path, rect, text. As coordenadas posicionam cada item. -->
+                        <path d="M208 102 H246" class="linha"/><rect x="246" y="24" width="96" height="58" rx="8" class="caixa-amarela"/><text x="275" y="58" class="svg-text">Disco</text>
+                        <!-- Estudo: Monta o diagrama com path, rect, text. As coordenadas posicionam cada item. -->
+                        <path d="M294 82 V142 H246" class="linha"/><rect x="246" y="142" width="96" height="44" rx="8" class="caixa-verde"/><text x="274" y="169" class="svg-text">RAM</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>A página ausente é carregada do disco.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="fifo">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 08</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Algoritmos FIFO e Ótimo</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>O <strong>FIFO</strong> remove a página que está há mais tempo na memória e pode sofrer a anomalia de Belady. O algoritmo <strong>Ótimo</strong> remove a página cujo próximo uso está mais distante, produzindo o menor número teórico de faltas, mas depende de conhecer o futuro.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Substituição</span><span>Anomalia de Belady</span><span>Referência teórica</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img8-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img8-title">Comparação de escolha entre FIFO e Ótimo</title>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="16" y="30" class="svg-text">Quadros atuais</text>
+                        <!-- Estudo: Monta o diagrama com rect. As coordenadas posicionam cada item. -->
+                        <rect x="16" y="45" width="62" height="52" class="caixa"/><rect x="88" y="45" width="62" height="52" class="caixa"/><rect x="160" y="45" width="62" height="52" class="caixa"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="42" y="77" class="svg-text">2</text><text x="114" y="77" class="svg-text">5</text><text x="186" y="77" class="svg-text">7</text>
+                        <!-- Estudo: Monta o diagrama com path, polygon, text. As coordenadas posicionam cada item. -->
+                        <path d="M47 100 V142" class="linha"/><polygon points="41,142 47,154 53,142" fill="#53e2d1"/><text x="16" y="177" class="svg-small">FIFO remove 2</text>
+                        <!-- Estudo: Monta o diagrama com path, polygon, text. As coordenadas posicionam cada item. -->
+                        <path d="M191 100 V142" class="linha-azul"/><polygon points="185,142 191,154 197,142" fill="#39a8ff"/><text x="146" y="177" class="svg-small">Ótimo remove 7</text>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="244" y="63" class="svg-text">Futuro:</text><text x="244" y="87" class="svg-small">5, 2, 5, 9, 7</text><text x="244" y="109" class="svg-small">uso de 7 distante</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Cada algoritmo escolhe uma vítima diferente.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="lru">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 09</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Algoritmos LRU e Relógio (Clock)</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>O <strong>LRU</strong> remove a página que não é usada há mais tempo. O algoritmo Relógio aproxima o LRU usando um bit de referência: páginas com bit 1 recebem uma segunda chance; a primeira página com bit 0 é substituída.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Uso recente</span><span>Bit de referência</span><span>Segunda chance</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img9-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img9-title">Ponteiro circular do algoritmo Clock</title>
+                        <!-- Estudo: Monta o diagrama com circle. As coordenadas posicionam cada item. -->
+                        <circle cx="180" cy="105" r="74" class="linha-azul"/>
+                        <!-- Estudo: Monta o diagrama com circle. As coordenadas posicionam cada item. -->
+                        <circle cx="180" cy="31" r="26" class="caixa-verde"/><circle cx="254" cy="105" r="26" class="caixa"/><circle cx="180" cy="179" r="26" class="caixa-vermelha"/><circle cx="106" cy="105" r="26" class="caixa-verde"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="163" y="36" class="svg-text">P1/1</text><text x="237" y="110" class="svg-text">P2/1</text><text x="163" y="184" class="svg-text">P3/0</text><text x="89" y="110" class="svg-text">P4/1</text>
+                        <!-- Estudo: Monta o diagrama com path, circle, text. As coordenadas posicionam cada item. -->
+                        <path d="M180 105 V148" stroke="#ffc857" stroke-width="4"/><circle cx="180" cy="105" r="7" fill="#ffc857"/><text x="205" y="139" class="svg-small">ponteiro</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>O ponteiro procura uma página com bit 0.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="thrashing">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 10</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Thrashing (Hiperpaginação)</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>Thrashing acontece quando há poucos quadros para muitos processos. O sistema passa mais tempo movimentando páginas entre RAM e disco do que executando instruções. A solução pode envolver reduzir a multiprogramação ou aumentar a memória disponível.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Muitos page faults</span><span>Baixo uso da CPU</span><span>Disco sobrecarregado</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img10-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img10-title">Trocas excessivas entre RAM e disco</title>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="20" y="58" width="112" height="94" rx="10" class="caixa-verde"/><text x="55" y="89" class="svg-text">RAM</text><text x="39" y="116" class="svg-small">poucos quadros</text>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="228" y="58" width="112" height="94" rx="10" class="caixa-amarela"/><text x="265" y="89" class="svg-text">DISCO</text><text x="246" y="116" class="svg-small">muitas páginas</text>
+                        <!-- Estudo: Monta o diagrama com path, polygon. As coordenadas posicionam cada item. -->
+                        <path d="M132 82 C165 42, 195 42, 228 82" class="linha"/><polygon points="219,72 232,81 218,86" fill="#53e2d1"/>
+                        <!-- Estudo: Monta o diagrama com path, polygon. As coordenadas posicionam cada item. -->
+                        <path d="M228 130 C195 170, 165 170, 132 130" class="linha-azul"/><polygon points="141,140 128,131 142,126" fill="#39a8ff"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="146" y="106" class="Usvg-text">TROCAS</text><text x="139" y="124" class="svg-small">excessivas</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>jy
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>O excesso de paginação reduz o desempenho.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="multiprocessamento">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 11</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Multiprocessamento: SMP, ASMP e NUMA</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>No <strong>SMP</strong>, processadores equivalentes compartilham memória e tarefas. No <strong>ASMP</strong>, um processador mestre distribui trabalhos aos demais. Em <strong>NUMA</strong>, cada processador possui memória local rápida, mas também acessa memórias remotas com maior latência.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>SMP simétrico</span><span>ASMP mestre</span><span>NUMA memória local</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img11-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img11-title">Processadores conectados a memórias compartilhadas e locais</title>
+                        <!-- Estudo: Monta o diagrama com rect. As coordenadas posicionam cada item. -->
+                        <rect x="20" y="24" width="72" height="46" rx="8" class="caixa"/><rect x="144" y="24" width="72" height="46" rx="8" class="caixa"/><rect x="268" y="24" width="72" height="46" rx="8" class="caixa"/>
+                        <!-- Estudo: Monta o diagrama com text. As coordenadas posicionam cada item. -->
+                        <text x="36" y="52" class="svg-text">CPU 1</text><text x="160" y="52" class="svg-text">CPU 2</text><text x="284" y="52" class="svg-text">CPU 3</text>
+                        <!-- Estudo: Monta o diagrama com path. As coordenadas posicionam cada item. -->
+                        <path d="M56 70 V105 H304 V70" class="linha"/><path d="M180 70 V105" class="linha"/>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="92" y="105" width="176" height="54" rx="8" class="caixa-verde"/><text x="125" y="137" class="svg-text">Memória compartilhada</text>
+                        <!-- Estudo: Monta o diagrama com rect, text. As coordenadas posicionam cada item. -->
+                        <rect x="22" y="171" width="70" height="24" class="caixa-amarela"/><rect x="145" y="171" width="70" height="24" class="caixa-amarela"/><rect x="268" y="171" width="70" height="24" class="caixa-amarela"/><text x="35" y="188" class="svg-small">local 1</text><text x="158" y="188" class="svg-small">local 2</text><text x="281" y="188" class="svg-small">local 3</text>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Organizações possíveis de CPUs e memória.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+
+            <!-- Estudo: Cria uma seção para um assunto. -->
+            <article class="topico" id="alocacao">
+                <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                <div class="texto">
+                    <!-- Estudo: Marca um trecho curto de texto. -->
+                    <span class="numero">Tópico 12</span>
+                    <!-- Estudo: Exibe um título de seção. -->
+                    <h2>Alocação Contígua, Encadeada e Indexada</h2>
+                    <!-- Estudo: Exibe um parágrafo. -->
+                    <p>Na alocação <strong>contígua</strong>, os blocos do arquivo ficam juntos. Na <strong>encadeada</strong>, cada bloco aponta para o próximo. Na <strong>indexada</strong>, um bloco de índice guarda os endereços de todos os blocos do arquivo. Cada técnica apresenta diferenças de velocidade, fragmentação e acesso aleatório.</p>
+                    <!-- Estudo: Agrupa elementos para organizar o layout. -->
+                    <div class="destaques"><span>Sistema de arquivos</span><span>Blocos</span><span>Acesso direto</span></div>
+                <!-- Estudo: Fecha o elemento div. -->
+                </div>
+                <!-- Estudo: Agrupa o desenho e a legenda. -->
+                <figure class="imagem">
+                    <!-- Estudo: Cria a área do desenho vetorial. -->
+                    <svg viewBox="0 0 360 210" role="img" aria-labelledby="img12-title">
+                        <!-- Estudo: Define um título para a página ou para o desenho. -->
+                        <title id="img12-title">Três formas de alocar blocos de arquivos</title>
+                        <!-- Estudo: Monta o diagrama com text, rect. As coordenadas posicionam cada item. -->
+                        <text x="14" y="32" class="svg-text">Contígua</text><rect x="110" y="14" width="44" height="32" class="caixa-verde"/><rect x="156" y="14" width="44" height="32" class="caixa-verde"/><rect x="202" y="14" width="44" height="32" class="caixa-verde"/>
+                        <!-- Estudo: Monta o diagrama com text, rect, path. As coordenadas posicionam cada item. -->
+                        <text x="14" y="101" class="svg-text">Encadeada</text><rect x="110" y="80" width="44" height="32" class="caixa"/><rect x="194" y="80" width="44" height="32" class="caixa"/><rect x="278" y="80" width="44" height="32" class="caixa"/><path d="M154 96 H194 M238 96 H278" class="linha"/>
+                        <!-- Estudo: Monta o diagrama com text, rect, path. As coordenadas posicionam cada item. -->
+                        <text x="14" y="172" class="svg-text">Indexada</text><rect x="110" y="146" width="58" height="46" class="caixa-amarela"/><text x="119" y="174" class="svg-small">índice</text><rect x="220" y="138" width="38" height="28" class="caixa"/><rect x="220" y="176" width="38" height="28" class="caixa"/><rect x="292" y="157" width="38" height="28" class="caixa"/><path d="M168 160 H220 M168 176 H220 M168 183 H292" class="linha-azul"/>
+                    <!-- Estudo: Fecha o elemento svg. -->
+                    </svg>
+                    <!-- Estudo: Exibe a legenda do desenho. -->
+                    <figcaption>Métodos de organização dos blocos de um arquivo.</figcaption>
+                <!-- Estudo: Fecha o elemento figure. -->
+                </figure>
+            <!-- Estudo: Fecha o elemento article. -->
+            </article>
+        <!-- Estudo: Fecha o elemento div. -->
+        </div>
+    <!-- Estudo: Fecha o elemento main. -->
+    </main>
+
+    <!-- Estudo: Cria o rodapé. -->
+    <footer>
+        <!-- Estudo: Exibe um parágrafo. -->
+        <p><strong>Sistemas Operacionais</strong> — Atividade</p>
+        <!-- Estudo: Exibe um parágrafo. -->
+    <!-- Estudo: Fecha o elemento footer. -->
+    </footer>
+<!-- Estudo: Fecha o elemento body. -->
+</body>
+<!-- Estudo: Fecha o elemento html. -->
+</html>
+
