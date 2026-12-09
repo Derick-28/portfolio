@@ -1,0 +1,77 @@
+name: Monitor de disponibilidade do portfolio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: portfolio-uptime
+  cancel-in-progress: false
+
+jobs:
+  verificar-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
+
+      - name: Validar pagina inicial
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s index.html
+          grep -qi '<html' index.html
+          grep -Fq 'Derick Marcones' index.html
+          echo "index.html encontrado e nao esta vazio."
+
+      - name: Verificar o site publico e solicitar republicacao se falhar
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SITE="https://derick-28.github.io/portfolio/"
+          check_site() {
+            local status
+            status="$(curl -sS -L --connect-timeout 10 --max-time 25 -o /tmp/portfolio-check.html -w '%{http_code}' "$SITE" || true)"
+            echo "HTTP da pagina inicial: $status"
+            [[ "$status" == "200" ]] && grep -Fq 'Derick Marcones' /tmp/portfolio-check.html
+          }
+
+          for attempt in 1 2 3; do
+            if check_site; then
+              echo "Site no ar e conteudo principal validado."
+              exit 0
+            fi
+            if (( attempt < 3 )); then sleep 12; fi
+          done
+
+          echo "::warning::Site indisponivel; solicitando um novo build do GitHub Pages."
+          response="$(curl -sS -L --max-time 30 -o /tmp/portfolio-rebuild.json -w '%{http_code}' \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" || true)"
+          echo "Solicitacao de novo build: HTTP $response"
+          if [[ ! "$response" =~ ^2 ]]; then
+            echo "::warning::Nao foi possivel solicitar republicacao automatica. Verifique Settings > Pages."
+          fi
+
+          for attempt in 1 2 3 4 5; do
+            sleep 20
+            if check_site; then
+              echo "Site recuperado."
+              exit 0
+            fi
+          done
+          echo "::error::O site continua indisponivel. Veja Settings > Pages e o workflow pages-build-deployment."
+          exit 1
